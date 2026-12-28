@@ -1,0 +1,8 @@
+node_modules/
+android/build/
+dist/StatusWindow/
+dist/*.zip
+flow-*.txt
+scheme-out.txt
+debug-*.js
+*.log

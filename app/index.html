@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#030712" />
+  <title>Status Window — [ SYSTEM ]</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+</head>
+<body>
+<div class="sys-bg" aria-hidden="true">
+  <div class="sys-grid"></div>
+  <div class="sys-scanline"></div>
+</div>
+
+<div id="app">
+  <header class="topbar">
+    <div class="logo sys-logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 2L19 7v10l-7 5-7-5V7l7-5z"/>
+        <path d="M12 7v10M8 10l4-3 4 3"/>
+      </svg>
+    </div>
+    <div class="brand">
+      <strong><span class="sys-tag">[SYSTEM]</span> Status Window</strong>
+      <span>Player Awakening Interface</span>
+    </div>
+    <div class="spacer"></div>
+    <div id="topbarStats" class="row" style="gap:8px"></div>
+    <button class="btn ghost icon-btn" id="btnSettings" title="Settings & API key" aria-label="Settings">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>
+    </button>
+  </header>
+
+  <div class="main">
+    <aside class="sidebar">
+      <div class="scroll">
+        <div class="sys-nav-label">// SYSTEM MODULES</div>
+        <div class="nav-item active" data-nav="chat">
+          <span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+          <span>Coach Chat</span>
+        </div>
+        <div class="nav-item" data-nav="plan">
+          <span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg></span>
+          <span>Daily Quest</span>
+        </div>
+        <div class="nav-item" data-nav="log">
+          <span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+          <span>Today's Log</span>
+        </div>
+        <div class="nav-item" data-nav="stats">
+          <span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></span>
+          <span>Status &amp; Graphs</span>
+        </div>
+        <div class="nav-item" data-nav="coaches">
+          <span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+          <span>Mentors</span>
+        </div>
+      </div>
+      <div class="sidebar-footer">
+        <div id="sidebarStreak"></div>
+        <div class="tiny muted" style="margin-top:8px">Local memory encrypted. No account needed.</div>
+      </div>
+    </aside>
+
+    <section class="chat-pane" id="chatPane">
+      <div class="chat-header" id="chatHeader"></div>
+      <div class="messages" id="messages"></div>
+      <div class="composer">
+        <div class="quick-row" id="quickRow"></div>
+        <div class="composer-row">
+          <textarea id="chatInput" rows="1" placeholder="Command your mentor… (or /plan  /log  /stats  /help)"></textarea>
+          <button class="send-btn" id="sendBtn">
+            <span>SEND</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="planPane" style="display:none">
+      <div id="planView" class="view active"></div>
+    </section>
+
+    <section class="panel" id="logPane" style="display:none">
+      <div id="logView" class="view active"></div>
+    </section>
+
+    <section class="panel" id="statsPane" style="display:none">
+      <div id="statsView" class="view active"></div>
+    </section>
+
+    <section class="panel" id="coachesPane" style="display:none">
+      <div id="coachesView" class="view active"></div>
+    </section>
+  </div>
+
+  <!-- Mobile bottom navigation bar for APK -->
+  <nav class="bottom-nav" aria-label="Primary navigation">
+    <button class="bnav-item active" data-nav="chat">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>Chat</span>
+    </button>
+    <button class="bnav-item" data-nav="plan">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+      <span>Quest</span>
+    </button>
+    <button class="bnav-item" data-nav="log">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      <span>Log</span>
+    </button>
+    <button class="bnav-item" data-nav="stats">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+      <span>Status</span>
+    </button>
+    <button class="bnav-item" data-nav="coaches">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span>Mentors</span>
+    </button>
+  </nav>
+</div>
+
+<div id="toast"></div>
+
+<div id="onboarding">
+  <div class="onboard-inner">
+    <div class="onboard-progress">
+      <div class="onboard-progress-fill" id="obProgressFill"></div>
+    </div>
+
+    <!-- STEP 0: SYSTEM AWAKENING -->
+    <div class="onboard-step active" data-step="0">
+      <div class="sys-window-tag">[ SYSTEM NOTIFICATION ]</div>
+      <div class="awaken-emblem">
+        <div class="rune-ring"></div>
+        <div class="rune-ring inner"></div>
+        <div class="emblem-core">
+          <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L20 7v10l-8 5-8-5V7l8-5z"/>
+            <path d="M12 6v12"/>
+            <path d="M7.5 10l4.5-3.5 4.5 3.5"/>
+          </svg>
+        </div>
+      </div>
+      <h1 class="sys-title">Status Window</h1>
+      <p class="lede">You have been selected as a <strong class="cyan">Player</strong>. Train under legends from <em>Solo Leveling</em>, <em>Lookism</em>, and <em>Dragon Ball</em>, master martial arts drills, track your stats with live holographic graphs, and awaken your true rank.</p>
+      <div class="feature-grid">
+        <div class="feature-card stagger-1">
+          <div class="feat-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+          <div><strong>Martial Arts Training</strong><span>Gun Park, Daniel, Vasco &amp; Goku drills</span></div>
+        </div>
+        <div class="feature-card stagger-2">
+          <div class="feat-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+          <div><strong>XP, Ranks &amp; Radar</strong><span>E-Rank to Shadow Monarch progression</span></div>
+        </div>
+        <div class="feature-card stagger-3">
+          <div class="feat-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8.01" y2="16"/><line x1="16" y1="16" x2="16.01" y2="16"/></svg></div>
+          <div><strong>AI System Link</strong><span>Bring your own key or train offline</span></div>
+        </div>
+        <div class="feature-card stagger-4">
+          <div class="feat-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+          <div><strong>APK + EXE Ready</strong><span>Synced progress UI across devices</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 1: CHOOSE MENTOR -->
+    <div class="onboard-step" data-step="1">
+      <div class="sys-window-tag">[ STEP 01 // SELECT MENTOR ]</div>
+      <h1 class="sys-title">Choose your mentor</h1>
+      <p class="lede">Each fighter brings their own personality, martial arts style, and training philosophy. Switch anytime in the Mentors tab.</p>
+      <div class="coach-grid" id="onboardCoaches"></div>
+    </div>
+
+    <!-- STEP 2: BODY, GOAL & EQUIPMENT -->
+    <div class="onboard-step" data-step="2">
+      <div class="sys-window-tag">[ STEP 02 // PLAYER CALIBRATION ]</div>
+      <h1 class="sys-title">Your body, goal &amp; gear</h1>
+      <p class="lede">Calibrate the System for your current stats. Skip anything you don't know.</p>
+      <div class="grid cols-2">
+        <div class="card sys-card stagger-1">
+          <h3>
+            <span class="h-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+            Player Profile
+          </h3>
+          <div class="field">
+            <label><span class="lbl-ico"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span> Age</label>
+            <input id="obAge" type="number" min="10" max="100" placeholder="e.g. 21" />
+          </div>
+          <div class="field">
+            <label><span class="lbl-ico"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span> Sex (optional)</label>
+            <select id="obSex"><option value="">Prefer not to say</option><option value="male">Male</option><option value="female">Female</option><option value="other">Other</option></select>
+          </div>
+          <div class="field">
+            <label><span class="lbl-ico"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M8 6h8M8 12h8M8 18h8"/></svg></span> Height (cm)</label>
+            <input id="obHeight" type="number" min="100" max="240" placeholder="e.g. 175" />
+          </div>
+          <div class="field">
+            <label><span class="lbl-ico"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 18L18 6M6 6l12 12"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg></span> Weight (kg)</label>
+            <input id="obWeight" type="number" min="20" max="400" placeholder="e.g. 72" />
+          </div>
+        </div>
+        <div class="card sys-card stagger-2">
+          <h3>
+            <span class="h-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
+            Quest Goal &amp; Schedule
+          </h3>
+          <div class="field">
+            <label><span class="lbl-ico"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span> Primary goal</label>
+            <select id="obGoal">
+              <option value="strength">Strength &amp; muscle</option>
+              <option value="fatloss">Fat loss &amp; conditioning</option>
+              <option value="general">General health</option>
+              <option value="recovery">Recovery &amp; mobility</option>
+            </select>
+          </div>
+          <div class="field">
+            <label><span class="lbl-ico"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span> Sessions per week</label>
+            <input id="obDays" type="number" min="2" max="6" value="4" />
+          </div>
+          <div class="field">
+            <label><span class="lbl-ico"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span> Minutes per session</label>
+            <input id="obMinutes" type="number" min="10" max="120" value="30" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card sys-card stagger-3" style="margin-top:14px">
+        <h3>
+          <span class="h-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 6.5L17.5 17.5M3 10l4-4M17 18l4-4M2 14l4 4M18 6l4 4"/></svg></span>
+          Equipment Selection <span class="tiny muted" style="font-weight:400;margin-left:6px">Tap all gear you have</span>
+        </h3>
+        <div class="equip-grid" id="obEquipment"></div>
+      </div>
+    </div>
+
+    <!-- STEP 3: AI SYSTEM LINK (KEPT IDENTICAL IN FUNCTION) -->
+    <div class="onboard-step" data-step="3">
+      <div class="sys-window-tag">[ STEP 03 // AI SYSTEM LINK ]</div>
+      <div class="ai-link-hero stagger-1">
+        <div class="ai-orb">
+          <div class="ai-orb-ring"></div>
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4v1h1a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-1v1a4 4 0 0 1-8 0v-1H7a3 3 0 0 1-3-3v-4a3 3 0 0 1 3-3h1V6a4 4 0 0 1 4-4z"/><line x1="9" y1="12" x2="9.01" y2="12"/><line x1="15" y1="12" x2="15.01" y2="12"/></svg>
+        </div>
+        <div>
+          <h1 class="sys-title" style="font-size:26px">AI coach (optional)</h1>
+          <p class="lede" style="margin:4px 0 0">Paste your own API key for personalized plans and conversation. Your key stays on this device and is sent only to the provider you choose. Skip it and the built-in coach still trains you.</p>
+        </div>
+      </div>
+      <div class="card sys-card stagger-2">
+        <h3>
+          <span class="h-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
+          Provider Configuration
+        </h3>
+        <div class="field"><label>Provider</label>
+          <select id="aiProvider">
+            <option value="openai">OpenAI (gpt-4o-mini etc.)</option>
+            <option value="openrouter">OpenRouter (many models)</option>
+            <option value="groq">Groq (fast)</option>
+            <option value="gemini">Google Gemini</option>
+            <option value="custom">Custom OpenAI-compatible endpoint</option>
+          </select>
+        </div>
+        <div class="field"><label>Model</label><input id="aiModel" placeholder="e.g. gpt-4o-mini" /></div>
+        <div class="field"><label>API key</label><input id="aiKey" class="input-pass" type="password" placeholder="sk-…" autocomplete="off" /></div>
+        <div class="field" id="aiEndpointField" style="display:none"><label>Base URL</label><input id="aiEndpoint" placeholder="https://…" /></div>
+        <button class="btn primary" id="btnSaveKey">Save key</button>
+        <p class="tiny muted" style="margin:10px 0 0">No key saved here? The app will still work with its built-in plan engine and coach personalities.</p>
+      </div>
+    </div>
+
+    <div class="onboard-nav">
+      <button class="btn ghost" id="btnPrev" style="display:none">&larr; Back</button>
+      <button class="btn primary sys-btn-glow" id="btnNext">Accept &amp; Begin</button>
+      <div class="dots" id="dots"></div>
+    </div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/store.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

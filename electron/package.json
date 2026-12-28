@@ -1,0 +1,15 @@
+{
+  "name": "status-window",
+  "version": "1.0.0",
+  "description": "Anime fitness coach with streaks, XP ranks, and an AI coach using your own API key.",
+  "main": "main.js",
+  "author": "Status Window",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "build": "node ../tools/build-exe.js"
+  },
+  "devDependencies": {
+    "electron": "^37.2.4"
+  }
+}
