@@ -351,16 +351,63 @@
     { id: "goku_turtle_stance", name: "Turtle Hermit Horse-Stance Strikes", type: "martial", style: "Kame-Sennin-ryu", muscle: "quads, shoulders, core", unit: "reps", minReps: 10, maxReps: 80, coachIds: ["goku"], note: "Hold low horse stance while firing rapid straight punches." },
     { id: "goku_gravity_burst", name: "Gravity Chamber Plyo Burst", type: "power", style: "Saiyan Training", muscle: "legs, explosive power", unit: "reps", minReps: 5, maxReps: 35, coachIds: ["goku", "vegeta"], note: "Explosive squat jumps + tuck landings like 100x gravity." },
     { id: "goku_ui_footwork", name: "Ultra Instinct Reaction Footwork", type: "conditioning", style: "Ultra Instinct", muscle: "agility, calves, reflexes", unit: "minutes", minReps: 2, maxReps: 10, coachIds: ["goku"], note: "Feather-light pivots, lateral darts & calm breathing." },
-    { id: "goku_ki_sparring", name: "Ki Breathing & Shadow Sparring", type: "martial", style: "Martial Arts", muscle: "full body, lungs, focus", unit: "minutes", minReps: 2, maxReps: 12, coachIds: ["goku"], note: "Power breath exhalations on every strike combo." }
+    { id: "goku_ki_sparring", name: "Ki Breathing & Shadow Sparring", type: "martial", style: "Martial Arts", muscle: "full body, lungs, focus", unit: "minutes", minReps: 2, maxReps: 12, coachIds: ["goku"], note: "Power breath exhalations on every strike combo." },
+
+    /* Expanded Bodyweight Exercises */
+    { id: "diamond_pushups", name: "Diamond Push-ups", type: "strength", muscle: "triceps, inner chest", unit: "reps", minReps: 4, maxReps: 45, note: "Hands form a diamond under chest." },
+    { id: "archer_pushups", name: "Archer Push-ups", type: "strength", muscle: "chest, shoulders, triceps", unit: "reps", minReps: 4, maxReps: 30, note: "Shift weight side-to-side like a bow." },
+    { id: "pike_pushups", name: "Pike Push-ups", type: "strength", muscle: "shoulders, upper chest", unit: "reps", minReps: 4, maxReps: 30, note: "Hips high for vertical shoulder press." },
+    { id: "bulgarian_split", name: "Bulgarian Split Squats", type: "strength", muscle: "quads, glutes, balance", unit: "reps", minReps: 6, maxReps: 40, needsEquipment: "chair", note: "Rear foot elevated on sturdy chair." },
+    { id: "decline_pushups", name: "Decline Chair Push-ups", type: "strength", muscle: "upper chest, shoulders", unit: "reps", minReps: 6, maxReps: 45, needsEquipment: "chair" },
+    { id: "hollow_hold", name: "Hollow Body Hold", type: "hold", muscle: "deep core, abs", unit: "seconds", minReps: 15, maxReps: 120, note: "Lower back glued to floor." },
+    { id: "superman_hold", name: "Superman Back Extensions", type: "core", muscle: "lower back, glutes", unit: "reps", minReps: 8, maxReps: 45 },
+    { id: "inchworms", name: "Inchworm Walkouts", type: "conditioning", muscle: "hamstrings, core, shoulders", unit: "reps", minReps: 5, maxReps: 25 },
+    { id: "high_knees", name: "High Knees Sprint", type: "cardio", muscle: "cardio, hip flexors, calves", unit: "seconds", minReps: 20, maxReps: 120, impact: true },
+    { id: "bear_crawl", name: "Bear Crawl Holds & Steps", type: "conditioning", muscle: "shoulders, core, quads", unit: "seconds", minReps: 20, maxReps: 90 },
+    { id: "shadow_boxing", name: "Shadow Boxing Rounds", type: "martial", style: "Boxing", muscle: "cardio, shoulders, reflexes", unit: "minutes", minReps: 2, maxReps: 12 },
+
+    /* Dumbbells / Backpack / Kettlebell */
+    { id: "db_shoulder_press", name: "Overhead Shoulder Press", type: "strength", muscle: "shoulders, triceps", unit: "reps", minReps: 6, maxReps: 30, needsEquipment: "dumbbells" },
+    { id: "db_goblet_squat", name: "Goblet Squat", type: "strength", muscle: "quads, glutes, core", unit: "reps", minReps: 8, maxReps: 40, needsEquipment: "dumbbells" },
+    { id: "db_row", name: "Bent-Over Single-Arm Row", type: "strength", muscle: "lats, upper back, biceps", unit: "reps", minReps: 8, maxReps: 35, needsEquipment: "dumbbells" },
+    { id: "db_curl", name: "Hammer Bicep Curls", type: "strength", muscle: "biceps, forearms", unit: "reps", minReps: 8, maxReps: 35, needsEquipment: "dumbbells" },
+    { id: "kb_swing", name: "Kettlebell Power Swings", type: "power", muscle: "glutes, hamstrings, core", unit: "reps", minReps: 10, maxReps: 60, needsEquipment: "kettlebell" },
+    { id: "kb_clean_press", name: "Kettlebell Clean & Press", type: "strength", muscle: "full body, shoulders", unit: "reps", minReps: 6, maxReps: 25, needsEquipment: "kettlebell" },
+    { id: "bp_squat", name: "Weighted Backpack Squats", type: "strength", muscle: "legs, glutes, core", unit: "reps", minReps: 8, maxReps: 45, needsEquipment: "backpack" },
+
+    /* Resistance Band */
+    { id: "band_pull_apart", name: "Band Pull-Aparts", type: "strength", muscle: "rear delts, upper back", unit: "reps", minReps: 10, maxReps: 50, needsEquipment: "band" },
+    { id: "band_face_pull", name: "Band Face Pulls", type: "strength", muscle: "shoulders, posture, rotator cuff", unit: "reps", minReps: 10, maxReps: 40, needsEquipment: "band" },
+
+    /* Jump Rope */
+    { id: "rope_skips", name: "Speed Jump Rope Intervals", type: "cardio", muscle: "calves, cardio, agility", unit: "minutes", minReps: 2, maxReps: 15, needsEquipment: "jump_rope", impact: true },
+    { id: "rope_double", name: "Jump Rope Sprint Bursts", type: "power", muscle: "explosive calves, lungs", unit: "seconds", minReps: 20, maxReps: 120, needsEquipment: "jump_rope", impact: true },
+
+    /* Heavy Punching Bag */
+    { id: "bag_combo", name: "Heavy Bag 3-Hit Combos", type: "martial", style: "Striking", muscle: "shoulders, core, power", unit: "minutes", minReps: 2, maxReps: 12, needsEquipment: "punching_bag" },
+    { id: "bag_low_kicks", name: "Muay Thai Bag Low Kicks", type: "martial", style: "Muay Thai", muscle: "hips, shins, core", unit: "reps", minReps: 10, maxReps: 60, needsEquipment: "punching_bag" },
+
+    /* Ab Wheel / Gymnastic Rings / Mat */
+    { id: "ab_wheel_roll", name: "Ab Roller Wheel Rollouts", type: "core", muscle: "abs, lats, core stability", unit: "reps", minReps: 5, maxReps: 30, needsEquipment: "ab_wheel" },
+    { id: "ring_rows", name: "Gymnastic Ring Rows", type: "strength", muscle: "back, biceps, grip", unit: "reps", minReps: 6, maxReps: 30, needsEquipment: "rings" },
+    { id: "ring_support", name: "Ring Support Hold", type: "hold", muscle: "chest, triceps, stabilizers", unit: "seconds", minReps: 15, maxReps: 90, needsEquipment: "rings" },
+    { id: "mat_dead_bug", name: "Dead Bug Core Control", type: "core", muscle: "deep core, coordination", unit: "reps", minReps: 8, maxReps: 40, needsEquipment: "mat" },
+    { id: "mat_cobra_flow", name: "Cobra & Hip Mobility Flow", type: "hold", muscle: "spine, hips, recovery", unit: "seconds", minReps: 25, maxReps: 120, needsEquipment: "mat" }
   ];
 
   var EQUIPMENT_OPTIONS = [
-    { id: "none", label: "Bodyweight only", desc: "Zero gear. Pure discipline.", icon: "body" },
-    { id: "chair", label: "Chair / sturdy surface", desc: "Dips, incline presses, split squats.", icon: "chair" },
-    { id: "backpack", label: "Loaded backpack", desc: "Adjustable weight for strength.", icon: "backpack" },
-    { id: "band", label: "Resistance band", desc: "Tension curves & mobility work.", icon: "band" },
-    { id: "bar", label: "Pull-up bar", desc: "Upper back, grip & hanging core.", icon: "bar" },
-    { id: "dumbbells", label: "Dumbbells", desc: "Progressive overload & isolation.", icon: "dumbbells" }
+    { id: "none", label: "Bodyweight", desc: "Always combinable with any gear.", png: "assets/icons/eq_none.png", icon: "body" },
+    { id: "chair", label: "Chair / Bench", desc: "Dips, decline presses, split squats.", png: "assets/icons/eq_chair.png", icon: "chair" },
+    { id: "backpack", label: "Loaded Backpack", desc: "Adjustable weight for strength.", png: "assets/icons/eq_backpack.png", icon: "backpack" },
+    { id: "band", label: "Resistance Band", desc: "Pull-aparts, tension & mobility.", png: "assets/icons/eq_band.png", icon: "band" },
+    { id: "bar", label: "Pull-up Bar", desc: "Upper back, grip & hanging core.", png: "assets/icons/eq_bar.png", icon: "bar" },
+    { id: "dumbbells", label: "Dumbbells", desc: "Progressive overload & arms.", png: "assets/icons/eq_dumbbells.png", icon: "dumbbells" },
+    { id: "kettlebell", label: "Kettlebell", desc: "Power swings & ballistic strength.", png: "assets/icons/eq_kettlebell.png", icon: "kettlebell" },
+    { id: "jump_rope", label: "Jump Rope", desc: "Boxer footwork & fast cardio.", png: "assets/icons/eq_jump_rope.png", icon: "jump_rope" },
+    { id: "mat", label: "Floor / Yoga Mat", desc: "Core work, recovery & mobility.", png: "assets/icons/eq_mat.png", icon: "mat" },
+    { id: "ab_wheel", label: "Ab Roller Wheel", desc: "Brutal anti-extension core.", png: "assets/icons/eq_ab_wheel.png", icon: "ab_wheel" },
+    { id: "punching_bag", label: "Punching Bag", desc: "Muay Thai kicks & boxing combos.", png: "assets/icons/eq_punching_bag.png", icon: "punching_bag" },
+    { id: "rings", label: "Gymnastic Rings", desc: "Elite upper-body stability.", png: "assets/icons/eq_rings.png", icon: "rings" }
   ];
 
   return { COACHES: COACHES, EXERCISES: EXERCISES, EQUIPMENT_OPTIONS: EQUIPMENT_OPTIONS };

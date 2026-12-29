@@ -112,11 +112,13 @@
     var activeCoach = coachId ? COACHES.find(function (c) { return c.id === coachId; }) : null;
 
     var allowed = EXERCISES.filter(function (e) {
-      if (e.needsEquipment && !equipment.has(e.needsEquipment) && !equipment.has("backpack") && !equipment.has("dumbbells")) {
-        return false;
-      }
-      return true;
+      if (!e.needsEquipment) return true;
+      if (equipment.has(e.needsEquipment)) return true;
+      if (e.id === "deadlift" && (equipment.has("backpack") || equipment.has("dumbbells") || equipment.has("kettlebell"))) return true;
+      return false;
     });
+
+    var gearPool = allowed.filter(function (e) { return e.needsEquipment && equipment.has(e.needsEquipment); });
 
     var coachPool = activeCoach && activeCoach.exerciseIds
       ? allowed.filter(function (e) { return activeCoach.exerciseIds.indexOf(e.id) !== -1; })
@@ -175,7 +177,13 @@
         var m1f = pick(mainFilter, used);
         mains.push(m1f); used.push(m1f.id);
       }
-      var m2 = pick(mainFilter, used);
+      var m2;
+      if (gearPool.length) {
+        var availGear = gearPool.filter(function (e) { return used.indexOf(e.id) === -1; });
+        m2 = availGear.length ? availGear[i % availGear.length] : pick(mainFilter, used);
+      } else {
+        m2 = pick(mainFilter, used);
+      }
       mains.push(m2); used.push(m2.id);
 
       var core = pick(function (e) { return e.type === "core" || e.type === "hold"; }, used); used.push(core.id);

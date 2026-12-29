@@ -1449,3 +1449,176 @@ table.logs th { color: var(--accent); font-weight: 600; font-size: 11px; text-tr
   .sl-head-box { font-size: 16px; padding: 5px 14px; }
   .sl-actions { gap: 28px; }
 }
+
+/* ==========================================================================
+   v1.2.0: Custom System Background, PNG Equipment Logos & Holographic Chatbot
+   ========================================================================== */
+
+.sys-bg {
+  background:
+    linear-gradient(180deg, rgba(3, 7, 16, 0.56), rgba(3, 7, 16, 0.72)),
+    url("../assets/bg-system.jpg") center / cover no-repeat,
+    var(--bg);
+}
+
+.sys-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+.logo.sys-logo {
+  padding: 0;
+  background: none;
+  overflow: hidden;
+  border: 1px solid rgba(120, 185, 255, 0.55);
+  box-shadow: 0 0 18px rgba(0, 229, 255, 0.45);
+}
+
+/* PNG equipment logo cards */
+.equip-png-wrap {
+  width: 48px;
+  height: 48px;
+  border-radius: 11px;
+  overflow: hidden;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  background: rgba(4, 10, 22, 0.7);
+  transition: transform 0.25s cubic-bezier(.22,1,.36,1), filter 0.25s ease;
+}
+.equip-png {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.equip-card:hover .equip-png-wrap {
+  transform: scale(1.1) rotate(-3deg);
+  filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.5));
+}
+.equip-card.on .equip-png-wrap {
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 12px rgba(0, 229, 255, 0.75));
+}
+.equip-card.bw-card.on {
+  border-color: #00e5ff;
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.22), rgba(59, 130, 246, 0.14));
+}
+
+/* Upgraded Solo Leveling Chatbot Console */
+.chat-pane {
+  background: linear-gradient(180deg, rgba(5, 11, 22, 0.35), rgba(3, 7, 16, 0.55));
+}
+.chat-header {
+  position: relative;
+  border-bottom: 2px solid rgba(86, 146, 228, 0.5);
+  background: linear-gradient(90deg, rgba(10, 20, 38, 0.92), rgba(16, 30, 54, 0.86));
+  box-shadow: 0 6px 26px rgba(0, 0, 0, 0.45);
+}
+.chat-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 36%;
+  height: 3px;
+  background: linear-gradient(90deg, #00e5ff, #5c98ec, transparent);
+  box-shadow: 0 0 12px #00e5ff;
+}
+
+.msg-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  max-width: 100%;
+  animation: slideUpFade 0.28s cubic-bezier(.22,1,.36,1) both;
+}
+.msg-row.user { justify-content: flex-end; }
+.msg-row.coach { justify-content: flex-start; }
+
+.msg-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  flex: 0 0 auto;
+}
+.msg-row .bubble {
+  max-width: min(76%, 680px);
+  position: relative;
+}
+.msg-row .bubble.coach {
+  border-radius: 4px 14px 14px 14px;
+  border: 1px solid rgba(110, 175, 245, 0.45);
+  border-left: 3px solid var(--accent);
+  background: linear-gradient(135deg, rgba(12, 26, 52, 0.90), rgba(5, 12, 26, 0.92));
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(195, 230, 255, 0.14);
+}
+.msg-row .bubble.user {
+  border-radius: 14px 4px 14px 14px;
+  border: 1px solid rgba(90, 160, 245, 0.55);
+  border-right: 3px solid #60a5fa;
+  background: linear-gradient(135deg, rgba(28, 62, 118, 0.88), rgba(14, 28, 56, 0.92));
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.42);
+}
+
+/* System banner inside chat */
+.bubble.system {
+  position: relative;
+  border: 1px solid rgba(140, 195, 255, 0.55);
+  border-top: 3px solid #5c96e6;
+  border-bottom: 3px solid #5c96e6;
+  border-radius: 4px;
+  background: linear-gradient(160deg, rgba(12, 24, 44, 0.88), rgba(5, 11, 22, 0.92));
+  padding: 10px 18px;
+  letter-spacing: 0.03em;
+  box-shadow: 0 0 22px rgba(85, 150, 235, 0.25);
+}
+
+/* Holographic waveform typing bars */
+.typing-bars {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 18px;
+  padding: 0 4px;
+}
+.typing-bars i {
+  width: 3.5px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  animation: waveBar 0.95s ease-in-out infinite;
+}
+.typing-bars i:nth-child(2) { animation-delay: 0.12s; }
+.typing-bars i:nth-child(3) { animation-delay: 0.24s; }
+.typing-bars i:nth-child(4) { animation-delay: 0.36s; }
+@keyframes waveBar {
+  0%, 100% { height: 6px; opacity: 0.4; }
+  50% { height: 18px; opacity: 1; }
+}
+
+/* Polished composer bar */
+.composer {
+  border-top: 2px solid rgba(86, 146, 228, 0.45);
+  background: linear-gradient(180deg, rgba(8, 16, 32, 0.92), rgba(4, 9, 20, 0.96));
+}
+.quick-btn {
+  border-radius: 6px;
+  border-color: rgba(110, 175, 245, 0.38);
+  background: rgba(12, 24, 48, 0.82);
+  color: #cbe9ff;
+}
+.quick-btn:hover {
+  border-color: #00e5ff;
+  background: rgba(0, 229, 255, 0.16);
+  color: #fff;
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.35);
+}
+.send-btn {
+  border-radius: 6px;
+  background: linear-gradient(135deg, #5d9ae8, #00e5ff);
+  border: 1px solid rgba(220, 244, 255, 0.6);
+}

@@ -12,8 +12,18 @@
   var planCache = { key: "", plan: null };
   var aiAbort = null;
 
-  /* ---------------- Solo Leveling SFX & Particles ---------------- */
-  var sfxAudio = null;
+  /* ---------------- Solo Leveling Multi-SFX & Particles ---------------- */
+  var SFX_FILES = {
+    notify: "assets/sfx/system-notification.mp3",
+    click: "assets/sfx/ui-click.wav",
+    equip: "assets/sfx/equip-toggle.wav",
+    send: "assets/sfx/msg-send.wav",
+    receive: "assets/sfx/msg-receive.wav",
+    quest: "assets/sfx/quest-complete.wav",
+    levelup: "assets/sfx/level-up.wav",
+    warn: "assets/sfx/warning-error.wav"
+  };
+  var sfxCache = {};
   function soundEnabled() {
     return !(state.settings && state.settings.sound === false);
   }
@@ -24,18 +34,28 @@
     if (icoOn) icoOn.style.display = on ? "" : "none";
     if (icoOff) icoOff.style.display = on ? "none" : "";
   }
-  function playSysSfx() {
+  function playSfx(name, vol) {
     if (!soundEnabled()) return;
+    var src = SFX_FILES[name] || SFX_FILES.notify;
     try {
-      if (!sfxAudio) {
-        sfxAudio = new Audio("assets/sfx/system-notification.mp3");
-        sfxAudio.preload = "auto";
-        sfxAudio.volume = 0.72;
+      var a = sfxCache[src];
+      if (!a) {
+        a = new Audio(src);
+        a.preload = "auto";
+        sfxCache[src] = a;
       }
-      sfxAudio.currentTime = 0;
-      var p = sfxAudio.play();
+      a.volume = typeof vol === "number" ? vol : (name === "notify" ? 0.72 : 0.55);
+      a.currentTime = 0;
+      var p = a.play();
       if (p && typeof p.catch === "function") p.catch(function () {});
     } catch (e) {}
+  }
+  function playSysSfx() { playSfx("notify", 0.72); }
+  function equipLogoHtml(e) {
+    if (e && e.png) {
+      return '<div class="equip-png-wrap"><img class="equip-png" src="' + esc(e.png) + '" alt="' + esc(e.label || "") + '" loading="lazy" /></div>';
+    }
+    return '<div class="equip-ico">' + (EQUIP_ICONS[(e && e.icon) || "body"] || EQUIP_ICONS.body) + "</div>";
   }
   function initParticles() {
     var host = $("#sysParticles");
@@ -55,7 +75,7 @@
     opts = opts || {};
     var overlay = $("#slNotifyOverlay");
     if (!overlay) return;
-    playSysSfx();
+    playSfx(opts.sfx || "notify");
     var bodyHtml = (lines || []).map(function (ln) { return "<p>" + ln + "</p>"; }).join("");
     overlay.innerHTML =
       '<div class="sl-window">' +
@@ -287,20 +307,22 @@
     if (!host) return;
     host.innerHTML = EQUIPMENT_OPTIONS.map(function (e, i) {
       var on = onboardSelectedEquipment.indexOf(e.id) !== -1;
-      var ico = EQUIP_ICONS[e.icon] || EQUIP_ICONS.body;
-      return '<div class="equip-card ' + (on ? "on" : "") + '" data-equip="' + e.id + '" style="animation-delay:' + (i * 0.04).toFixed(2) + 's">' +
+      var bwCls = e.id === "none" ? " bw-card" : "";
+      return '<div class="equip-card' + bwCls + (on ? " on" : "") + '" data-equip="' + e.id + '" style="animation-delay:' + (i * 0.035).toFixed(2) + 's">' +
         '<div class="eq-ripple"></div>' +
-        '<div class="equip-ico">' + ico + "</div>" +
+        equipLogoHtml(e) +
         '<div class="equip-text"><strong>' + esc(e.label) + "</strong><span>" + esc(e.desc || "") + "</span></div>" +
         '<div class="equip-check">&#10003;</div></div>';
     }).join("");
     $$("[data-equip]", host).forEach(function (el) {
       el.addEventListener("click", function () {
         var id = el.dataset.equip;
-        if (onboardSelectedEquipment.indexOf(id) === -1) onboardSelectedEquipment.push(id);
-        else onboardSelectedEquipment = onboardSelectedEquipment.filter(function (x) { return x !== id; });
-        if (onboardSelectedEquipment.indexOf("none") !== -1 && onboardSelectedEquipment.length > 1) {
-          onboardSelectedEquipment = onboardSelectedEquipment.filter(function (x) { return x !== "none"; });
+        playSfx("equip", 0.55);
+        // Bodyweight ("none") can now be freely combined with ANY other equipment!
+        if (onboardSelectedEquipment.indexOf(id) === -1) {
+          onboardSelectedEquipment.push(id);
+        } else {
+          onboardSelectedEquipment = onboardSelectedEquipment.filter(function (x) { return x !== id; });
         }
         if (onboardSelectedEquipment.length === 0) onboardSelectedEquipment = ["none"];
         renderEquipmentChips();
@@ -334,7 +356,7 @@
     }
     if (noBtn) {
       noBtn.addEventListener("click", function () {
-        playSysSfx();
+        playSfx("warn", 0.65);
         var win = $("#slWelcomeWindow");
         var warn = $("#slRefuseMsg");
         if (warn) warn.style.display = "block";
@@ -426,12 +448,18 @@
 
   function coachChatBubble(msg) {
     if (msg.system) return '<div class="bubble system">' + esc(msg.text) + "</div>";
-    if (msg.typing) return '<div class="bubble coach typing"><span class="typing-dots"><i></i><i></i><i></i></span></div>';
+    var c = coach();
+    if (msg.typing) {
+      return '<div class="msg-row coach">' + portraitHtml(c, "msg-avatar") +
+        '<div class="bubble coach typing"><span class="typing-bars"><i></i><i></i><i></i><i></i></span></div></div>';
+    }
     var isUser = msg.from === "user";
-    return '<div class="bubble ' + (isUser ? "user" : "coach") + '">' +
+    var inner = '<div class="bubble ' + (isUser ? "user" : "coach") + '">' +
       (msg.text ? "<p>" + formatInline(msg.text) + "</p>" : "") +
-      '<div class="meta">' + (isUser ? "Player" : esc(coach().name) + " &middot; " + new Date(msg.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })) + "</div>" +
+      '<div class="meta">' + (isUser ? "PLAYER" : esc(c.name.toUpperCase()) + " &middot; " + new Date(msg.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })) + "</div>" +
       "</div>";
+    if (isUser) return '<div class="msg-row user">' + inner + "</div>";
+    return '<div class="msg-row coach">' + portraitHtml(c, "msg-avatar") + inner + "</div>";
   }
 
   function formatInline(text) {
@@ -509,7 +537,7 @@
 
   function initNav() {
     $$(".nav-item, .bnav-item").forEach(function (el) {
-      el.addEventListener("click", function () { switchView(el.dataset.nav); });
+      el.addEventListener("click", function () { playSfx("click", 0.45); switchView(el.dataset.nav); });
     });
   }
 
@@ -530,6 +558,7 @@
     state.chat.push({ id: "msg" + Date.now() + Math.random().toString(36).slice(2, 6), from: "coach", text: text, createdAt: new Date().toISOString() });
     saveChat();
     renderMessages();
+    playSfx("receive", 0.5);
   }
 
   function coachPick() {
@@ -717,7 +746,7 @@
           "Congratulations, <strong>Player</strong>!",
           "You have reached <strong class=\"cyan\">Level " + li.level + "</strong>.",
           "Your stats have increased."
-        ], { okLabel: "Accept" });
+        ], { okLabel: "Accept", sfx: "levelup" });
       }
       checkLevelUp.last = li.level;
     }
@@ -811,7 +840,7 @@
         "Daily Quest <strong>Completed</strong>!",
         "Reward: <strong class=\"cyan\">+25 XP</strong>",
         esc(coach().name) + " approves."
-      ], { okLabel: "Claim" });
+      ], { okLabel: "Claim", sfx: "quest" });
     });
 
     $$("[data-logkey]", host).forEach(function (inp) {
@@ -826,6 +855,7 @@
         var found = l.entries.find(function (e) { return e.key === key; });
         if (found) { if (inp.checked) found.value = 1; else l.entries = l.entries.filter(function (e) { return e.key !== key; }); }
         else if (inp.checked) l.entries.push({ key: key, value: 1 });
+        playSfx(inp.checked ? "equip" : "click", 0.5);
         Store.set({ logs: state.logs });
         state = Store.get();
         streakChanged();
@@ -992,7 +1022,7 @@
     html += '<div class="card sys-card" style="margin-top:14px"><h3>Equipment Equipped</h3><div class="equip-grid">' +
       ((state.profile.equipment || []).map(function (id) {
         var opt = EQUIPMENT_OPTIONS.find(function (x) { return x.id === id; }) || { label: id, desc: "", icon: "body" };
-        return '<div class="equip-card on" style="cursor:default"><div class="equip-ico">' + (EQUIP_ICONS[opt.icon] || EQUIP_ICONS.body) + '</div><div class="equip-text"><strong>' + esc(opt.label) + "</strong><span>" + esc(opt.desc) + "</span></div></div>";
+        return '<div class="equip-card on" style="cursor:default">' + equipLogoHtml(opt) + '<div class="equip-text"><strong>' + esc(opt.label) + "</strong><span>" + esc(opt.desc) + "</span></div></div>";
       }).join("")) + "</div></div>";
 
     host.innerHTML = html;
@@ -1271,6 +1301,7 @@
     state.chat.push({ id: "msg" + Date.now(), from: "user", text: text, createdAt: new Date().toISOString() });
     saveChat();
     renderMessages();
+    playSfx("send", 0.5);
 
     if (aiEnabled()) { sendToAI(text); return; }
 
