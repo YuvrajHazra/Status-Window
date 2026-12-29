@@ -10,7 +10,10 @@
 </head>
 <body>
 <div class="sys-bg" aria-hidden="true">
+  <div class="sys-fog fog-1"></div>
+  <div class="sys-fog fog-2"></div>
   <div class="sys-grid"></div>
+  <div class="sys-particles" id="sysParticles"></div>
   <div class="sys-scanline"></div>
 </div>
 
@@ -28,6 +31,18 @@
     </div>
     <div class="spacer"></div>
     <div id="topbarStats" class="row" style="gap:8px"></div>
+    <button class="btn ghost icon-btn" id="btnSound" title="Toggle System SFX" aria-label="Toggle Sound">
+      <svg id="soundIconOn" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+      </svg>
+      <svg id="soundIconOff" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+        <line x1="23" y1="9" x2="17" y2="15"/>
+        <line x1="17" y1="9" x2="23" y2="15"/>
+      </svg>
+    </button>
     <button class="btn ghost icon-btn" id="btnSettings" title="Settings & API key" aria-label="Settings">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="3"/>
@@ -125,6 +140,7 @@
 </div>
 
 <div id="toast"></div>
+<div id="slNotifyOverlay" class="sl-overlay" aria-live="polite" style="display:none"></div>
 
 <div id="onboarding">
   <div class="onboard-inner">
@@ -132,23 +148,35 @@
       <div class="onboard-progress-fill" id="obProgressFill"></div>
     </div>
 
-    <!-- STEP 0: SYSTEM AWAKENING -->
+    <!-- STEP 0: AUTHENTIC SOLO LEVELING NOTIFICATION WINDOW -->
     <div class="onboard-step active" data-step="0">
-      <div class="sys-window-tag">[ SYSTEM NOTIFICATION ]</div>
-      <div class="awaken-emblem">
-        <div class="rune-ring"></div>
-        <div class="rune-ring inner"></div>
-        <div class="emblem-core">
-          <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2L20 7v10l-8 5-8-5V7l8-5z"/>
-            <path d="M12 6v12"/>
-            <path d="M7.5 10l4.5-3.5 4.5 3.5"/>
-          </svg>
+      <div class="sl-window sl-hero-window" id="slWelcomeWindow">
+        <div class="sl-rail sl-rail-top"></div>
+        <div class="sl-inner-frame">
+          <div class="sl-inner-frame-2">
+            <div class="sl-head">
+              <div class="sl-alert-ico" aria-hidden="true">!</div>
+              <div class="sl-head-box">NOTIFICATION</div>
+            </div>
+            <div class="sl-body">
+              <p>You are qualified to be a <strong>Player</strong>.</p>
+              <p>Your potential awakens in <span class="sl-danger">0.02 seconds</span></p>
+              <p>if you choose to accept the System.</p>
+              <p class="sl-question">Will you accept?</p>
+            </div>
+            <div class="sl-warn-msg" id="slRefuseMsg" style="display:none">
+              [WARNING] Penalty Zone detected. Refusal is not permitted.
+            </div>
+            <div class="sl-actions">
+              <button class="sl-btn sl-btn-yes" id="btnAcceptYes">Yes</button>
+              <button class="sl-btn sl-btn-no" id="btnAcceptNo">No</button>
+            </div>
+          </div>
         </div>
+        <div class="sl-rail sl-rail-bottom"></div>
       </div>
-      <h1 class="sys-title">Status Window</h1>
-      <p class="lede">You have been selected as a <strong class="cyan">Player</strong>. Train under legends from <em>Solo Leveling</em>, <em>Lookism</em>, and <em>Dragon Ball</em>, master martial arts drills, track your stats with live holographic graphs, and awaken your true rank.</p>
-      <div class="feature-grid">
+
+      <div class="feature-grid" style="margin-top:24px">
         <div class="feature-card stagger-1">
           <div class="feat-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
           <div><strong>Martial Arts Training</strong><span>Gun Park, Daniel, Vasco &amp; Goku drills</span></div>
@@ -158,12 +186,12 @@
           <div><strong>XP, Ranks &amp; Radar</strong><span>E-Rank to Shadow Monarch progression</span></div>
         </div>
         <div class="feature-card stagger-3">
-          <div class="feat-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8.01" y2="16"/><line x1="16" y1="16" x2="16.01" y2="16"/></svg></div>
-          <div><strong>AI System Link</strong><span>Bring your own key or train offline</span></div>
+          <div class="feat-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></div>
+          <div><strong>System SFX Enabled</strong><span>Authentic Solo Leveling chime</span></div>
         </div>
         <div class="feature-card stagger-4">
-          <div class="feat-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
-          <div><strong>APK + EXE Ready</strong><span>Synced progress UI across devices</span></div>
+          <div class="feat-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/></svg></div>
+          <div><strong>AI System Link</strong><span>Bring your own key or train offline</span></div>
         </div>
       </div>
     </div>

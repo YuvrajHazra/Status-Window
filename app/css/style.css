@@ -1170,3 +1170,282 @@ table.logs th { color: var(--accent); font-weight: 600; font-size: 11px; text-tr
   #topbarStats .chip:nth-child(3) { display: none; }
   .equip-grid { grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); }
 }
+
+/* ==========================================================================
+   Authentic Solo Leveling [ NOTIFICATION ] Window & Atmospheric VFX
+   ========================================================================== */
+
+/* Atmospheric smoked fog drifting behind the System UI */
+.sys-fog {
+  position: absolute;
+  inset: -25%;
+  pointer-events: none;
+  opacity: 0.45;
+  filter: blur(55px);
+}
+.fog-1 {
+  background:
+    radial-gradient(45% 40% at 25% 30%, rgba(120, 155, 195, 0.28), transparent 70%),
+    radial-gradient(35% 45% at 75% 70%, rgba(85, 130, 185, 0.22), transparent 70%);
+  animation: fogDriftA 18s ease-in-out infinite alternate;
+}
+.fog-2 {
+  background:
+    radial-gradient(40% 35% at 70% 25%, rgba(160, 195, 230, 0.16), transparent 70%),
+    radial-gradient(45% 40% at 30% 78%, rgba(45, 95, 165, 0.24), transparent 70%);
+  animation: fogDriftB 24s ease-in-out infinite alternate;
+}
+@keyframes fogDriftA {
+  from { transform: translate(-4%, -3%) scale(1); }
+  to   { transform: translate(5%, 4%) scale(1.1); }
+}
+@keyframes fogDriftB {
+  from { transform: translate(4%, 3%) scale(1.06); }
+  to   { transform: translate(-5%, -4%) scale(0.98); }
+}
+
+/* Rising mana particles */
+.sys-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.mana-dot {
+  position: absolute;
+  bottom: -10px;
+  border-radius: 50%;
+  background: rgba(165, 225, 255, 0.72);
+  box-shadow: 0 0 8px rgba(96, 185, 255, 0.85);
+  animation: manaRise linear infinite;
+}
+@keyframes manaRise {
+  0%   { transform: translateY(0) translateX(0) scale(0.6); opacity: 0; }
+  15%  { opacity: 0.85; }
+  80%  { opacity: 0.65; }
+  100% { transform: translateY(-108vh) translateX(22px) scale(1.15); opacity: 0; }
+}
+
+/* Laser-line holographic materialize animation (just like the anime) */
+@keyframes slOpen {
+  0%   { opacity: 0; transform: scaleX(0.25) scaleY(0.03); filter: brightness(2.4); }
+  42%  { opacity: 1; transform: scaleX(1.02) scaleY(0.05); filter: brightness(1.8); }
+  100% { opacity: 1; transform: scaleX(1) scaleY(1); filter: brightness(1); }
+}
+@keyframes slShake {
+  0%, 100% { transform: translateX(0); }
+  18% { transform: translateX(-8px); }
+  36% { transform: translateX(8px); }
+  54% { transform: translateX(-5px); }
+  72% { transform: translateX(5px); }
+}
+@keyframes alertPulse {
+  0%, 100% { box-shadow: 0 0 12px rgba(180, 225, 255, 0.55), inset 0 0 6px rgba(180, 225, 255, 0.35); }
+  50%      { box-shadow: 0 0 22px rgba(210, 240, 255, 0.95), inset 0 0 10px rgba(210, 240, 255, 0.6); }
+}
+@keyframes redFlicker {
+  0%, 92%, 100% { opacity: 1; text-shadow: 0 0 10px rgba(255, 45, 45, 0.85); }
+  94% { opacity: 0.45; }
+  96% { opacity: 1; }
+  98% { opacity: 0.6; }
+}
+
+/* Smoked-glass Solo Leveling window matching the reference image */
+.sl-window {
+  position: relative;
+  width: min(560px, 100%);
+  margin: 0 auto;
+  background: linear-gradient(155deg, rgba(16, 26, 40, 0.72), rgba(5, 10, 18, 0.82));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.75),
+    0 0 42px rgba(82, 136, 214, 0.22),
+    inset 0 0 48px rgba(120, 165, 220, 0.08);
+  padding: 20px 22px;
+  animation: slOpen 0.58s cubic-bezier(.16, 1, .3, 1) both;
+  overflow: hidden;
+}
+.sl-window::before {
+  /* subtle diagonal metallic sheen sweep */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(210, 235, 255, 0.08) 50%, transparent 65%);
+  background-size: 220% 220%;
+  animation: slSheen 6.5s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes slSheen {
+  0%   { background-position: 180% 0%; }
+  55%  { background-position: -80% 100%; }
+  100% { background-position: -80% 100%; }
+}
+.sl-window.shake {
+  animation: slShake 0.42s ease;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.8), 0 0 46px rgba(255, 50, 50, 0.45);
+}
+
+/* Top & Bottom beveled steel-blue metallic rail bars */
+.sl-rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 11px;
+  background: linear-gradient(180deg, #74a5ea 0%, #4e7ec6 55%, #3761a3 100%);
+  box-shadow: 0 0 14px rgba(88, 145, 230, 0.55);
+  pointer-events: none;
+  z-index: 2;
+}
+.sl-rail-top {
+  top: 0;
+  clip-path: polygon(0 0, 100% 0, 100% 45%, 97% 100%, 34% 100%, 30% 48%, 0 48%);
+}
+.sl-rail-bottom {
+  bottom: 0;
+  clip-path: polygon(0 55%, 3% 0, 14% 0, 17% 52%, 100% 52%, 100% 100%, 0 100%);
+}
+
+/* Double crisp hairline inner frame */
+.sl-inner-frame {
+  border: 1px solid rgba(210, 232, 255, 0.48);
+  padding: 5px;
+  margin-top: 8px;
+  margin-bottom: 8px;
+  position: relative;
+  z-index: 1;
+}
+.sl-inner-frame-2 {
+  border: 1px solid rgba(210, 232, 255, 0.28);
+  padding: 26px 22px 24px;
+  text-align: center;
+}
+
+/* Header row: (!) circle + bordered NOTIFICATION box */
+.sl-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.sl-alert-ico {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2.5px solid #e6f4ff;
+  color: #e6f4ff;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: 20px;
+  line-height: 1;
+  animation: alertPulse 2.4s ease-in-out infinite;
+}
+.sl-head-box {
+  border: 1px solid rgba(215, 236, 255, 0.58);
+  padding: 6px 22px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #f0f8ff;
+  text-shadow: 0 0 12px rgba(130, 210, 255, 0.75);
+  background: rgba(15, 32, 54, 0.35);
+}
+
+/* Body copy */
+.sl-body {
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: rgba(232, 242, 255, 0.92);
+  margin: 0 auto 22px;
+  max-width: 360px;
+}
+.sl-body p { margin: 2px 0; }
+.sl-body strong { color: #ffffff; font-weight: 700; }
+.sl-danger {
+  color: #ff2e2e;
+  font-weight: 800;
+  text-shadow: 0 0 10px rgba(255, 45, 45, 0.85);
+  animation: redFlicker 3.2s infinite;
+}
+.sl-question { margin-top: 8px; color: #f0f8ff; }
+
+.sl-warn-msg {
+  margin: -6px auto 16px;
+  padding: 6px 12px;
+  max-width: 340px;
+  border: 1px solid rgba(255, 70, 70, 0.6);
+  background: rgba(140, 16, 16, 0.35);
+  color: #ffb4b4;
+  font-size: 12px;
+  font-family: ui-monospace, Consolas, monospace;
+  letter-spacing: 0.04em;
+}
+
+/* Sharp rectangular Yes / No buttons matching reference */
+.sl-actions {
+  display: flex;
+  justify-content: center;
+  gap: 64px;
+  margin-top: 6px;
+}
+.sl-btn {
+  min-width: 82px;
+  padding: 7px 20px;
+  border: 1px solid rgba(220, 236, 255, 0.75);
+  background: rgba(8, 16, 28, 0.65);
+  color: #f0f8ff;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  position: relative;
+  overflow: hidden;
+}
+.sl-btn:hover {
+  background: rgba(92, 152, 235, 0.35);
+  border-color: #ffffff;
+  box-shadow: 0 0 18px rgba(110, 185, 255, 0.6);
+  transform: translateY(-1px);
+}
+.sl-btn:active { transform: scale(0.96); }
+.sl-btn-yes:hover {
+  background: rgba(78, 142, 230, 0.45);
+  box-shadow: 0 0 22px rgba(0, 229, 255, 0.65);
+}
+.sl-btn-no:hover {
+  background: rgba(200, 40, 40, 0.35);
+  border-color: #ff9c9c;
+  box-shadow: 0 0 20px rgba(255, 65, 65, 0.55);
+}
+
+/* Global popup overlay for quest clear / level up / mentor switch */
+.sl-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(2, 6, 14, 0.72);
+  backdrop-filter: blur(5px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+/* Upgrade existing cards & modals with subtle steel-blue Solo Leveling framing */
+.sys-card {
+  border-color: rgba(115, 168, 235, 0.36);
+  background: linear-gradient(160deg, rgba(12, 22, 42, 0.86), rgba(5, 10, 22, 0.92));
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(190, 222, 255, 0.16);
+}
+.sys-card::before, .sys-card::after {
+  border-color: #6ea2ea;
+}
+
+@media (max-width: 520px) {
+  .sl-window { padding: 18px 14px; }
+  .sl-inner-frame-2 { padding: 20px 14px 18px; }
+  .sl-head-box { font-size: 16px; padding: 5px 14px; }
+  .sl-actions { gap: 28px; }
+}

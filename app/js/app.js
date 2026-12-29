@@ -12,6 +12,67 @@
   var planCache = { key: "", plan: null };
   var aiAbort = null;
 
+  /* ---------------- Solo Leveling SFX & Particles ---------------- */
+  var sfxAudio = null;
+  function soundEnabled() {
+    return !(state.settings && state.settings.sound === false);
+  }
+  function updateSoundBtn() {
+    var on = soundEnabled();
+    var icoOn = $("#soundIconOn");
+    var icoOff = $("#soundIconOff");
+    if (icoOn) icoOn.style.display = on ? "" : "none";
+    if (icoOff) icoOff.style.display = on ? "none" : "";
+  }
+  function playSysSfx() {
+    if (!soundEnabled()) return;
+    try {
+      if (!sfxAudio) {
+        sfxAudio = new Audio("assets/sfx/system-notification.mp3");
+        sfxAudio.preload = "auto";
+        sfxAudio.volume = 0.72;
+      }
+      sfxAudio.currentTime = 0;
+      var p = sfxAudio.play();
+      if (p && typeof p.catch === "function") p.catch(function () {});
+    } catch (e) {}
+  }
+  function initParticles() {
+    var host = $("#sysParticles");
+    if (!host || host._init) return;
+    host._init = true;
+    var html = "";
+    for (var i = 0; i < 18; i++) {
+      var left = Math.round(Math.random() * 100);
+      var size = (2 + Math.random() * 3.5).toFixed(1);
+      var dur = (9 + Math.random() * 11).toFixed(1);
+      var delay = (-Math.random() * 16).toFixed(1);
+      html += '<span class="mana-dot" style="left:' + left + "%;width:" + size + "px;height:" + size + "px;animation-duration:" + dur + "s;animation-delay:" + delay + 's"></span>';
+    }
+    host.innerHTML = html;
+  }
+  function showSystemNotify(heading, lines, opts) {
+    opts = opts || {};
+    var overlay = $("#slNotifyOverlay");
+    if (!overlay) return;
+    playSysSfx();
+    var bodyHtml = (lines || []).map(function (ln) { return "<p>" + ln + "</p>"; }).join("");
+    overlay.innerHTML =
+      '<div class="sl-window">' +
+        '<div class="sl-rail sl-rail-top"></div>' +
+        '<div class="sl-inner-frame"><div class="sl-inner-frame-2">' +
+          '<div class="sl-head"><div class="sl-alert-ico">!</div><div class="sl-head-box">' + esc(heading || "NOTIFICATION") + "</div></div>" +
+          '<div class="sl-body">' + bodyHtml + "</div>" +
+          '<div class="sl-actions"><button class="sl-btn sl-btn-yes" id="slNotifyOk">' + esc(opts.okLabel || "OK") + "</button></div>" +
+        "</div></div>" +
+        '<div class="sl-rail sl-rail-bottom"></div>' +
+      "</div>";
+    overlay.style.display = "grid";
+    function close() { overlay.style.display = "none"; overlay.innerHTML = ""; }
+    $("#slNotifyOk", overlay).addEventListener("click", close);
+    overlay.onclick = function (e) { if (e.target === overlay) close(); };
+  }
+
   var EQUIP_ICONS = {
     body: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><path d="M12 8v6M8 10l4 1 4-1M10 14l-2 7M14 14l2 7"/></svg>',
     chair: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h12v4H6z"/><path d="M7 16v5M17 16v5M7 12V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7"/></svg>',
@@ -254,13 +315,36 @@
     var btn = $("#btnNext");
     var prev = $("#btnPrev");
     if (prev) prev.style.display = i === 0 ? "none" : "inline-flex";
-    if (btn) btn.textContent = i === 0 ? "Accept & Begin" : i === 3 ? "Awaken & Start" : "Next Step →";
+    if (i === 0 && btn) btn.style.display = "none";
+    else if (btn) btn.style.display = "inline-flex";
+    if (btn) btn.textContent = i === 3 ? "Awaken & Start" : "Next Step →";
     if (i === 1) renderOnboardCoaches();
     if (i === 2) renderEquipmentChips();
   }
 
   function initOnboarding() {
     showOnboardStep(0);
+    var yesBtn = $("#btnAcceptYes");
+    var noBtn = $("#btnAcceptNo");
+    if (yesBtn) {
+      yesBtn.addEventListener("click", function () {
+        playSysSfx();
+        showOnboardStep(1);
+      });
+    }
+    if (noBtn) {
+      noBtn.addEventListener("click", function () {
+        playSysSfx();
+        var win = $("#slWelcomeWindow");
+        var warn = $("#slRefuseMsg");
+        if (warn) warn.style.display = "block";
+        if (win) {
+          win.classList.remove("shake");
+          void win.offsetWidth;
+          win.classList.add("shake");
+        }
+      });
+    }
     var btn = $("#btnNext");
     var prev = $("#btnPrev");
     if (prev) {
@@ -270,6 +354,7 @@
     }
     if (!btn) return;
     btn.addEventListener("click", function () {
+      playSysSfx();
       if (onboardStep < 3) { showOnboardStep(onboardStep + 1); return; }
       finishOnboarding();
     });
@@ -330,7 +415,11 @@
     initChat();
     renderAll();
     pushSystem("[SYSTEM] Player Awakened! Mentor assigned: " + coach().name + " (" + coach().series + "). Type /help to view commands.");
-    toast("[SYSTEM] Welcome, Player. Daily Quest ready.");
+    showSystemNotify("NOTIFICATION", [
+      "You have awakened as a <strong>Player</strong>.",
+      "Mentor assigned: <strong class=\"cyan\">" + esc(coach().name) + "</strong>",
+      "Your Daily Quest awaits."
+    ], { okLabel: "Begin" });
   }
 
   /* ---------------- rendering ---------------- */
@@ -623,7 +712,13 @@
   function checkLevelUp() {
     var li = levelInfo();
     if (li.level !== checkLevelUp.last) {
-      if (checkLevelUp.last != null && li.level > checkLevelUp.last) toast("[SYSTEM] LEVEL UP! You reached Level " + li.level + "!");
+      if (checkLevelUp.last != null && li.level > checkLevelUp.last) {
+        showSystemNotify("LEVEL UP", [
+          "Congratulations, <strong>Player</strong>!",
+          "You have reached <strong class=\"cyan\">Level " + li.level + "</strong>.",
+          "Your stats have increased."
+        ], { okLabel: "Accept" });
+      }
       checkLevelUp.last = li.level;
     }
   }
@@ -712,6 +807,11 @@
       streakChanged();
       renderLog();
       renderTopbar();
+      showSystemNotify("NOTIFICATION", [
+        "Daily Quest <strong>Completed</strong>!",
+        "Reward: <strong class=\"cyan\">+25 XP</strong>",
+        esc(coach().name) + " approves."
+      ], { okLabel: "Claim" });
     });
 
     $$("[data-logkey]", host).forEach(function (inp) {
@@ -840,6 +940,7 @@
         renderCoaches();
         renderChatHeader();
         renderTopbar();
+        playSysSfx();
         coachReply("Switched to " + coach().name + " (" + coach().series + "). " + coach().tagline);
         toast("Mentor switched: " + coach().name);
       });
@@ -1208,6 +1309,21 @@
   }
 
   function boot() {
+    initParticles();
+    updateSoundBtn();
+    var soundBtn = $("#btnSound");
+    if (soundBtn) {
+      soundBtn.addEventListener("click", function () {
+        var next = !soundEnabled();
+        var s = Object.assign({}, state.settings || {}, { sound: next });
+        Store.set({ settings: s });
+        state = Store.get();
+        updateSoundBtn();
+        if (next) playSysSfx();
+        toast(next ? "[SYSTEM] Notification SFX enabled." : "[SYSTEM] Notification SFX muted.");
+      });
+    }
+
     initOnboarding();
     initNav();
 
@@ -1219,6 +1335,8 @@
       $("#onboarding").style.display = "block";
       showOnboardStep(0);
       renderTopbar();
+      // Attempt initial Solo Leveling chime (unlocks automatically on first tap if blocked)
+      playSysSfx();
     }
 
     var gear = $("#btnSettings");
